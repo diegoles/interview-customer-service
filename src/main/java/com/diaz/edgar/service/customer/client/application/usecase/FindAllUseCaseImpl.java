@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.usecase;
 
@@ -17,15 +17,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class FindAllUseCaseImpl implements FindAllUseCase {
 
-  private final ClientRepositoryPort clientRepositoryPort;
+    private final ClientRepositoryPort clientRepositoryPort;
 
-  @Override
-  public List<ClientModel> findAll() {
-    List<ClientModel> findAll = clientRepositoryPort.findAll();
-    if (CollectionUtils.isEmpty(findAll)) {
-      throw new ClientNotFoundException("Clients not found");
+    @Override
+    public List<ClientModel> findAll() {
+        List<ClientModel> findAll = clientRepositoryPort.findAll();
+        if (CollectionUtils.isEmpty(findAll)) {
+            throw new ClientNotFoundException("Clients not found");
+        }
+        return findAll;
     }
-    return findAll;
-  }
 
 }

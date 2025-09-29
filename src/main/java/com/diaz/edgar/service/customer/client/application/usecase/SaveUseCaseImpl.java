@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.usecase;
 
@@ -16,14 +16,14 @@ import lombok.RequiredArgsConstructor;
 public class SaveUseCaseImpl implements SaveUseCase {
 
 
-  private final ClientRepositoryPort clientRepositoryPort;
+    private final ClientRepositoryPort clientRepositoryPort;
 
-  @Override
-  public ClientModel save(ClientModel request) {
-    request.setId(UUID.randomUUID().toString());
-    request.setStatus(Boolean.TRUE);
-    return clientRepositoryPort.save(request);
-  }
+    @Override
+    public ClientModel save(ClientModel request) {
+        request.setId(UUID.randomUUID().toString());
+        request.setStatus(Boolean.TRUE);
+        return clientRepositoryPort.save(request);
+    }
 
 
 }

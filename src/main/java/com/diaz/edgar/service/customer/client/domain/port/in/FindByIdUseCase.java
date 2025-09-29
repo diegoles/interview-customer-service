@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.domain.port.in;
 
@@ -11,9 +11,9 @@ import com.diaz.edgar.service.customer.client.domain.model.ClientModel;
  */
 public interface FindByIdUseCase {
 
-  /**
-   * @param id
-   * @return
-   */
-  Optional<ClientModel> findById(String id);
+    /**
+     * @param id
+     * @return
+     */
+    Optional<ClientModel> findById(String id);
 }

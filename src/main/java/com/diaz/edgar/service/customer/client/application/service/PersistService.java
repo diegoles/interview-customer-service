@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.service;
 
@@ -15,23 +15,23 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class PersistService implements SaveUseCase, EditUseCase, DeleteLogicUseCase {
 
-  private final SaveUseCase saveUseCase;
-  private final EditUseCase editUseCase;
-  private final DeleteLogicUseCase deleteLogicUseCase;
+    private final SaveUseCase saveUseCase;
+    private final EditUseCase editUseCase;
+    private final DeleteLogicUseCase deleteLogicUseCase;
 
-  @Override
-  public ClientModel deleteLogic(String id) {
-    return deleteLogicUseCase.deleteLogic(id);
-  }
+    @Override
+    public ClientModel deleteLogic(String id) {
+        return deleteLogicUseCase.deleteLogic(id);
+    }
 
-  @Override
-  public ClientModel edit(String id, ClientModel request) {
-    return editUseCase.edit(id, request);
-  }
+    @Override
+    public ClientModel edit(String id, ClientModel request) {
+        return editUseCase.edit(id, request);
+    }
 
-  @Override
-  public ClientModel save(ClientModel request) {
-    return saveUseCase.save(request);
-  }
+    @Override
+    public ClientModel save(ClientModel request) {
+        return saveUseCase.save(request);
+    }
 
 }

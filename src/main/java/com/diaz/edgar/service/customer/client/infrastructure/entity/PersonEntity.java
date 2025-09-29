@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.infrastructure.entity;
 
@@ -24,23 +24,23 @@ import lombok.experimental.SuperBuilder;
 @MappedSuperclass
 public abstract class PersonEntity implements Serializable {
 
-  /**
-   * 
-   */
-  private static final long serialVersionUID = -2736853926273338165L;
+    /**
+     *
+     */
+    private static final long serialVersionUID = -2736853926273338165L;
 
-  @Id
-  private String id;
+    @Id
+    private String id;
 
-  @Column(nullable = false, unique = true)
-  private String name;
-  private String genre;
-  private Integer age;
+    @Column(nullable = false, unique = true)
+    private String name;
+    private String genre;
+    private Integer age;
 
-  @Column(nullable = false, unique = true)
-  private String dni;
-  private String address;
-  private String phone;
+    @Column(nullable = false, unique = true)
+    private String dni;
+    private String address;
+    private String phone;
 
 
 }

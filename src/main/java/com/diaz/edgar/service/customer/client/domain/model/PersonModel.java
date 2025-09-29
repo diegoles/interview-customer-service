@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.domain.model;
 
@@ -16,16 +16,16 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 public abstract class PersonModel implements Serializable {
 
-  /**
-   * 
-   */
-  private static final long serialVersionUID = -5512383242406790561L;
+    /**
+     *
+     */
+    private static final long serialVersionUID = -5512383242406790561L;
 
-  private String id;
-  private String name;
-  private String genre;
-  private Integer age;
-  private String dni;
-  private String address;
-  private String phone;
+    private String id;
+    private String name;
+    private String genre;
+    private Integer age;
+    private String dni;
+    private String address;
+    private String phone;
 }

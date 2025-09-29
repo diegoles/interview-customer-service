@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.service;
 
@@ -17,23 +17,23 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class SearchService implements FindAllUseCase, FindByIdUseCase, FindByName {
 
-  private final FindAllUseCase findAllUseCase;
-  private final FindByIdUseCase findByIdUseCase;
-  private final FindByName findByName;
+    private final FindAllUseCase findAllUseCase;
+    private final FindByIdUseCase findByIdUseCase;
+    private final FindByName findByName;
 
-  @Override
-  public Optional<ClientModel> findById(String id) {
-    return findByIdUseCase.findById(id);
-  }
+    @Override
+    public Optional<ClientModel> findById(String id) {
+        return findByIdUseCase.findById(id);
+    }
 
-  @Override
-  public List<ClientModel> findAll() {
-    return findAllUseCase.findAll();
-  }
+    @Override
+    public List<ClientModel> findAll() {
+        return findAllUseCase.findAll();
+    }
 
-  @Override
-  public ClientModel findByName(String name) {
-    return findByName.findByName(name);
-  }
+    @Override
+    public ClientModel findByName(String name) {
+        return findByName.findByName(name);
+    }
 
 }

@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.usecase;
 
@@ -16,18 +16,18 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class DeleteLogicUseCaseImpl implements DeleteLogicUseCase {
 
-  private final ClientRepositoryPort clientRepositoryPort;
+    private final ClientRepositoryPort clientRepositoryPort;
 
-  @Override
-  public ClientModel deleteLogic(String id) {
-    Optional<ClientModel> byId = clientRepositoryPort.findById(id);
-    if (byId.isEmpty()) {
-      throw new ClientNotFoundException("Client not found");
+    @Override
+    public ClientModel deleteLogic(String id) {
+        Optional<ClientModel> byId = clientRepositoryPort.findById(id);
+        if (byId.isEmpty()) {
+            throw new ClientNotFoundException("Client not found");
+        }
+
+        ClientModel clientModel = byId.get();
+        clientModel.setStatus(Boolean.FALSE);
+        return clientRepositoryPort.deleteLogic(id, clientModel);
     }
-
-    ClientModel clientModel = byId.get();
-    clientModel.setStatus(Boolean.FALSE);
-    return clientRepositoryPort.deleteLogic(id, clientModel);
-  }
 
 }

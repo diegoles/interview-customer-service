@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.domain.model;
 
@@ -16,8 +16,9 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 public class ClientExceptionResponse {
-  private LocalDateTime date;
-  private String message;
-  private String detail;
-  private Map<String, String> details;
+
+    private LocalDateTime date;
+    private String message;
+    private String detail;
+    private Map<String, String> details;
 }

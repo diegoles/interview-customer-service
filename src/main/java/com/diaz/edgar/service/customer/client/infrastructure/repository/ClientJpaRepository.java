@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.infrastructure.repository;
 
@@ -14,5 +14,5 @@ import com.diaz.edgar.service.customer.client.infrastructure.entity.ClientEntity
 @Repository
 public interface ClientJpaRepository extends JpaRepository<ClientEntity, String> {
 
-  Optional<ClientEntity> findByName(String name);
+    Optional<ClientEntity> findByName(String name);
 }

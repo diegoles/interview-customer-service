@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.domain.port.in;
 
@@ -10,9 +10,9 @@ import com.diaz.edgar.service.customer.client.domain.model.ClientModel;
  */
 public interface FindByName {
 
-  /**
-   * @param name
-   * @return
-   */
-  ClientModel findByName(String name);
+    /**
+     * @param name
+     * @return
+     */
+    ClientModel findByName(String name);
 }

@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.usecase;
 
@@ -16,15 +16,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class FindByIdUseCaseImpl implements FindByIdUseCase {
 
-  private final ClientRepositoryPort clientRepositoryPort;
+    private final ClientRepositoryPort clientRepositoryPort;
 
-  @Override
-  public Optional<ClientModel> findById(String id) {
-    Optional<ClientModel> findById = clientRepositoryPort.findById(id);
-    if (findById.isEmpty()) {
-      throw new ClientNotFoundException("Entity not found");
+    @Override
+    public Optional<ClientModel> findById(String id) {
+        Optional<ClientModel> findById = clientRepositoryPort.findById(id);
+        if (findById.isEmpty()) {
+            throw new ClientNotFoundException("Entity not found");
+        }
+        return findById;
     }
-    return findById;
-  }
 
 }

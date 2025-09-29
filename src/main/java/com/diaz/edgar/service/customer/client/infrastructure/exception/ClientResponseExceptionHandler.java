@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.infrastructure.exception;
 
@@ -23,37 +23,37 @@ import com.diaz.edgar.service.customer.client.domain.model.ClientExceptionRespon
 @RestControllerAdvice
 public class ClientResponseExceptionHandler extends ResponseEntityExceptionHandler {
 
-  @ExceptionHandler(Exception.class)
-  public final ResponseEntity<ClientExceptionResponse> manageAllExceptions(Exception ex,
-      WebRequest request) {
+    @ExceptionHandler(Exception.class)
+    public final ResponseEntity<ClientExceptionResponse> manageAllExceptions(Exception ex,
+        WebRequest request) {
 
-    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
-            .detail(request.getDescription(Boolean.FALSE)).build());
-  }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
+                .detail(request.getDescription(Boolean.FALSE)).build());
+    }
 
-  @ExceptionHandler(ClientNotFoundException.class)
-  public final ResponseEntity<ClientExceptionResponse> manageClientFoundException(
-      ClientNotFoundException ex, WebRequest request) {
+    @ExceptionHandler(ClientNotFoundException.class)
+    public final ResponseEntity<ClientExceptionResponse> manageClientFoundException(
+        ClientNotFoundException ex, WebRequest request) {
 
-    return ResponseEntity.status(HttpStatus.NOT_FOUND)
-        .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
-            .detail(request.getDescription(Boolean.FALSE)).build());
-  }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
+                .detail(request.getDescription(Boolean.FALSE)).build());
+    }
 
-  @ExceptionHandler(ClientValidationException.class)
-  public ResponseEntity<ClientExceptionResponse> handleValidationException(
-      ClientValidationException ex, WebRequest request) {
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-        .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
-            .detail(request.getDescription(Boolean.FALSE)).details(ex.getErrors()).build());
-  }
+    @ExceptionHandler(ClientValidationException.class)
+    public ResponseEntity<ClientExceptionResponse> handleValidationException(
+        ClientValidationException ex, WebRequest request) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+            .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
+                .detail(request.getDescription(Boolean.FALSE)).details(ex.getErrors()).build());
+    }
 
-  @Override
-  protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
-      HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-    return ResponseEntity.badRequest()
-        .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
-            .detail(request.getDescription(Boolean.FALSE)).build());
-  }
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
+        HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return ResponseEntity.badRequest()
+            .body(ClientExceptionResponse.builder().date(LocalDateTime.now()).message(ex.getMessage())
+                .detail(request.getDescription(Boolean.FALSE)).build());
+    }
 }

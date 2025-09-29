@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.domain.port.in;
 
@@ -11,8 +11,8 @@ import com.diaz.edgar.service.customer.client.domain.model.ClientModel;
  */
 public interface FindAllUseCase {
 
-  /**
-   * @return
-   */
-  List<ClientModel> findAll();
+    /**
+     * @return
+     */
+    List<ClientModel> findAll();
 }

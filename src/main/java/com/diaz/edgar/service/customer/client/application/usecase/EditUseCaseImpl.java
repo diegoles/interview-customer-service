@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.usecase;
 
@@ -16,23 +16,23 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class EditUseCaseImpl implements EditUseCase {
 
-  private final ClientRepositoryPort clientRepositoryPort;
+    private final ClientRepositoryPort clientRepositoryPort;
 
-  @Override
-  public ClientModel edit(String id, ClientModel request) {
-    Optional<ClientModel> byId = clientRepositoryPort.findById(id);
-    if (byId.isEmpty()) {
-      throw new ClientNotFoundException("Client not found");
+    @Override
+    public ClientModel edit(String id, ClientModel request) {
+        Optional<ClientModel> byId = clientRepositoryPort.findById(id);
+        if (byId.isEmpty()) {
+            throw new ClientNotFoundException("Client not found");
+        }
+
+        ClientModel clientModel = byId.get();
+        clientModel.setAddress(request.getAddress());
+        clientModel.setGenre(request.getGenre());
+        clientModel.setName(request.getName());
+        clientModel.setPassword(request.getPassword());
+        clientModel.setPhone(request.getPhone());
+        clientModel.setStatus(request.getStatus());
+        return clientRepositoryPort.edit(clientModel);
     }
-
-    ClientModel clientModel = byId.get();
-    clientModel.setAddress(request.getAddress());
-    clientModel.setGenre(request.getGenre());
-    clientModel.setName(request.getName());
-    clientModel.setPassword(request.getPassword());
-    clientModel.setPhone(request.getPhone());
-    clientModel.setStatus(request.getStatus());
-    return clientRepositoryPort.edit(clientModel);
-  }
 
 }

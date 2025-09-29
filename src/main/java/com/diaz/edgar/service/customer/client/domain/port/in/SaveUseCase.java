@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.domain.port.in;
 
@@ -10,9 +10,9 @@ import com.diaz.edgar.service.customer.client.domain.model.ClientModel;
  */
 public interface SaveUseCase {
 
-  /**
-   * @param request
-   * @return
-   */
-  ClientModel save(ClientModel request);
+    /**
+     * @param request
+     * @return
+     */
+    ClientModel save(ClientModel request);
 }

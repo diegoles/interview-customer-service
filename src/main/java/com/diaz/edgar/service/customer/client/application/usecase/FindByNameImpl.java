@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.application.usecase;
 
@@ -16,15 +16,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class FindByNameImpl implements FindByName {
 
-  private final ClientRepositoryPort clientRepositoryPort;
+    private final ClientRepositoryPort clientRepositoryPort;
 
-  @Override
-  public ClientModel findByName(String name) {
-    Optional<ClientModel> byName = clientRepositoryPort.findByName(name);
-    if (byName.isEmpty()) {
-      throw new ClientNotFoundException("Entity not found");
+    @Override
+    public ClientModel findByName(String name) {
+        Optional<ClientModel> byName = clientRepositoryPort.findByName(name);
+        if (byName.isEmpty()) {
+            throw new ClientNotFoundException("Entity not found");
+        }
+        return byName.get();
     }
-    return byName.get();
-  }
 
 }

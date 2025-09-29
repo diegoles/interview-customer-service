@@ -9,6 +9,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,49 +22,49 @@ import com.diaz.edgar.service.customer.client.domain.port.out.ClientRepositoryPo
 
 class DeleteLogicUseCaseImplTest {
 
-  @Mock
-  private ClientRepositoryPort clientRepositoryPort;
+    @Mock
+    private ClientRepositoryPort clientRepositoryPort;
 
-  @InjectMocks
-  private DeleteLogicUseCaseImpl deleteLogicUseCase;
+    @InjectMocks
+    private DeleteLogicUseCaseImpl deleteLogicUseCase;
 
-  private ClientModel clientModel;
+    private ClientModel clientModel;
 
-  @BeforeEach
-  void setUp() {
-    MockitoAnnotations.openMocks(this);
-    clientModel = ClientModel.builder().id("1").clientId("client123").password("password")
-        .status(true).build();
-  }
+    @BeforeEach
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+        clientModel = ClientModel.builder().id("1").clientId("client123").password("password")
+            .status(true).build();
+    }
 
-  @Test
-  void testDeleteLogic_Success() {
-    // Arrange
-    when(clientRepositoryPort.findById("1")).thenReturn(Optional.of(clientModel));
-    when(clientRepositoryPort.deleteLogic("1", clientModel)).thenReturn(clientModel);
+    @Test
+    void testDeleteLogic_Success() {
+        // Arrange
+        when(clientRepositoryPort.findById("1")).thenReturn(Optional.of(clientModel));
+        when(clientRepositoryPort.deleteLogic("1", clientModel)).thenReturn(clientModel);
 
-    // Act
-    ClientModel result = deleteLogicUseCase.deleteLogic("1");
+        // Act
+        ClientModel result = deleteLogicUseCase.deleteLogic("1");
 
-    // Assert
-    assertNotNull(result);
-    assertFalse(result.getStatus());
-    verify(clientRepositoryPort).findById("1");
-    verify(clientRepositoryPort).deleteLogic("1", clientModel);
-  }
+        // Assert
+        assertNotNull(result);
+        assertFalse(result.getStatus());
+        verify(clientRepositoryPort).findById("1");
+        verify(clientRepositoryPort).deleteLogic("1", clientModel);
+    }
 
-  @Test
-  void testDeleteLogic_ClientNotFound() {
-    // Arrange
-    when(clientRepositoryPort.findById("1")).thenReturn(Optional.empty());
+    @Test
+    void testDeleteLogic_ClientNotFound() {
+        // Arrange
+        when(clientRepositoryPort.findById("1")).thenReturn(Optional.empty());
 
-    // Act & Assert
-    ClientNotFoundException exception = assertThrows(ClientNotFoundException.class, () -> {
-      deleteLogicUseCase.deleteLogic("1");
-    });
+        // Act & Assert
+        ClientNotFoundException exception = assertThrows(ClientNotFoundException.class, () -> {
+            deleteLogicUseCase.deleteLogic("1");
+        });
 
-    assertEquals("Client not found", exception.getMessage());
-    verify(clientRepositoryPort).findById("1");
-    verify(clientRepositoryPort, never()).deleteLogic(anyString(), any(ClientModel.class));
-  }
+        assertEquals("Client not found", exception.getMessage());
+        verify(clientRepositoryPort).findById("1");
+        verify(clientRepositoryPort, never()).deleteLogic(anyString(), any(ClientModel.class));
+    }
 }

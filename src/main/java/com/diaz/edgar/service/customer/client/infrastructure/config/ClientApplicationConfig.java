@@ -1,5 +1,5 @@
 /**
- * 
+ *
  */
 package com.diaz.edgar.service.customer.client.infrastructure.config;
 
@@ -22,21 +22,21 @@ import com.diaz.edgar.service.customer.client.infrastructure.adapter.ClientJpaRe
 @Configuration
 public class ClientApplicationConfig {
 
-  @Bean
-  PersistService persistService(ClientRepositoryPort clientRepositoryPort) {
-    return new PersistService(new SaveUseCaseImpl(clientRepositoryPort),
-        new EditUseCaseImpl(clientRepositoryPort),
-        new DeleteLogicUseCaseImpl(clientRepositoryPort));
-  }
+    @Bean
+    PersistService persistService(ClientRepositoryPort clientRepositoryPort) {
+        return new PersistService(new SaveUseCaseImpl(clientRepositoryPort),
+            new EditUseCaseImpl(clientRepositoryPort),
+            new DeleteLogicUseCaseImpl(clientRepositoryPort));
+    }
 
-  @Bean
-  SearchService searchService(ClientRepositoryPort clientRepositoryPort) {
-    return new SearchService(new FindAllUseCaseImpl(clientRepositoryPort),
-        new FindByIdUseCaseImpl(clientRepositoryPort), new FindByNameImpl(clientRepositoryPort));
-  }
+    @Bean
+    SearchService searchService(ClientRepositoryPort clientRepositoryPort) {
+        return new SearchService(new FindAllUseCaseImpl(clientRepositoryPort),
+            new FindByIdUseCaseImpl(clientRepositoryPort), new FindByNameImpl(clientRepositoryPort));
+    }
 
-  @Bean
-  ClientRepositoryPort clientRepositoryPort(ClientJpaRepositoryAdapter clientJpaRepositoryAdapter) {
-    return clientJpaRepositoryAdapter;
-  }
+    @Bean
+    ClientRepositoryPort clientRepositoryPort(ClientJpaRepositoryAdapter clientJpaRepositoryAdapter) {
+        return clientJpaRepositoryAdapter;
+    }
 }
